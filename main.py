@@ -13,6 +13,7 @@ def load_model():
     model = MobileNetV2(weights="imagenet")
     return model
 
+
 def preprocess_image(image):
     # Ensure RGB (convert from RGBA or grayscale if needed)
     if image.mode != "RGB":
@@ -31,6 +32,7 @@ def preprocess_image(image):
     img = np.expand_dims(img, axis=0)
     return img
 
+
 def classify_image(model, image):
     try:
         processed_image = preprocess_image(image)
@@ -41,8 +43,13 @@ def classify_image(model, image):
         st.error(f"Error classifying image: {str(e)}")
         return None
     
+
 def main():
-    st.set_page_config(page_title="AI Image Classifier", page_icon="🖼️", layout="centered")
+    st.set_page_config(
+        page_title="AI Image Classifier",
+        page_icon="🖼️",
+        layout="centered",
+    )
     
     st.title("AI Image Classifier")
     st.write("Upload an image and let AI tell you what is in it!")
